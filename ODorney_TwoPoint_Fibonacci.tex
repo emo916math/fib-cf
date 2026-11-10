@@ -1,18 +1,18 @@
-\documentclass{article}
+\documentclass[]{interact}
+\setlength{\voffset}{-.25in}
+\sloppy
+% Fibonacci Quarterly supplied template (interact.cls).
+% This source retains the original mathematical content and theorem numbering.
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\input%
-{glyphtounicode}
+\input{glyphtounicode}
 \pdfgentounicode=1
-
-\usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{mathtools, amsfonts, amsthm, amssymb, graphicx, mleftright}
-\usepackage{enumitem}
+\usepackage{latexsym}
+\usepackage{anyfontsize}
+\usepackage{mathtools,enumitem,mleftright}
 \usepackage[colorlinks,hypertexnames=false]{hyperref}
 \usepackage{url}
-
 \numberwithin{equation}{section}
-
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{exer}[thm]{Exercise}
@@ -22,22 +22,17 @@
 \newtheorem{qn}[thm]{Question}
 \theoremstyle{remark}
 \newtheorem{rem}[thm]{Remark}
-
 \DeclareMathOperator{\lcm}{lcm}
 \DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\Mat}{Mat}
-
 \newcommand{\GL}{\mathrm{GL}}
 \newcommand{\PGL}{\mathrm{PGL}}
-
 \newcommand{\QQ}{\mathbb{Q}}
 \newcommand{\PP}{\mathbb{P}}
 \newcommand{\RR}{\mathbb{R}}
 \newcommand{\ZZ}{\mathbb{Z}}
-
 \newcommand{\V}{\mathcal{V}}
 \newcommand{\W}{\mathcal{W}}
-
 \newcommand{\longto}{\mathop{\longrightarrow}\limits}
 \newcommand{\textand}{\quad \text{and} \quad}
 \renewcommand{\to}{\mathop{\rightarrow}\limits}
@@ -46,28 +41,28 @@
 \newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
 \newcommand{\<}{\left\langle}
 \renewcommand{\>}{\right\rangle}
-
 \mleftright
 \renewcommand{\epsilon}{\varepsilon}
-\renewcommand\qedsymbol{\ensuremath{\blacksquare}}
-
+\renewcommand\qedsymbol{\ensuremath{\square}}
 \hyphenation{Dats-kov-sky Bhar-ga-va Mara-sin-ghe}
-
-\title{Two-point Pad\'e approximation\\
-and patterns in continued fractions for $(F_{n+1}/F_n)^k$
-}
-
-\author{Evan M. O'Dorney}
-
 \begin{document}
-
+% Month/year, volume, and issue are assigned by the journal; intentionally omitted.
+\setcounter{page}{1}
+\title{Two-point Pad\'e approximation\\
+and patterns in continued fractions for $(F_{n+1}/F_n)^k$}
+\author{\name{Evan M. O'Dorney\thanks{Corresponding author: \texttt{emo916math@gmail.com}}}
+\affil{Center for Communications Research, Princeton}}
 \maketitle
-
+\textbf{Article type}: research
+\bigskip
 \begin{abstract}
-  We explore the simple continued fraction expansion for the $k$th power of the Fibonacci convergent $F_{n+1}/F_n$, as $n$ grows. For most $k$, this continued fraction consists of $k$ linearly growing \emph{patches} of infinite periodic continued fractions separated by \emph{junctions} that vary periodically in $n$. But under special conditions, two patches merge or, more strikingly, an exponentially growing \emph{monster term} replaces two patches and the junction between them.
+We explore the simple continued fraction expansion for the $k$th power $(u_{n+1}/u_n)^k$ of the ratio of consecutive terms of a second-order recurrence $u_{n+2} = a u_{n+1} + b u_n$, where $a$ and $b$ are fixed integers such that the terms grow at a real irrational rate and $a^2 \mid b$. We prove that this continued fraction typically consists of $k$ linearly growing \emph{patches} of infinite periodic continued fractions separated by \emph{junctions} that vary periodically in $n$. But in the special case $(F_{n+1}/F_n)^5$, an exponentially growing \emph{monster term} replaces two patches and the junction between them.
 
-  We trace these phenomena to properties of the Pad\'e approximants that approximate $x^k$ near $x = \phi$ and $x = \bar\phi$ simultaneously. We prove the patterns for second-order unimodular recurrences and compute several more instances of this rare and apparently previously unnoticed monster term.
+We trace these structures to properties of the Pad\'e approximants that approximate $x^k$ near both real roots $\alpha, \bar\alpha$ of the recurrence simultaneously. We find three more recurrences yielding a monster term, a list which we conjecture is complete. More subtly, the continued fraction for $(F_{n+1}/F_n)^4$ has an \emph{invisible junction} between two patches of the repeating term $11$, and this phenomenon is conjecturally unique to the Fibonaccis, up to scaling.
 \end{abstract}
+\begin{keywords}
+Fibonacci numbers; linear recurrences; continued fractions; Pad\'e approximation
+\end{keywords}
 
 \section{Introduction}
 In 2020, Chu \cite{Chu2020} asked which of the pair of linear Diophantine equations
@@ -151,7 +146,7 @@ quotient $F_{2n+5} - 1 - 3(-1)^n$. Underlying both large terms is the close rati
 \begin{equation} \label{eq:fib_5_approx}
   \left(\frac{F_{n+1}}{F_n}\right)^5 = \frac{F_{n+3}}{F_{n-2}} + O(F_n^{-4}).
 \end{equation}
-Here, an error of approximation less than $1/(2 F_{n-2}^2)$ is enough to guarantee that the fraction on the right-hand side is a convergent; further accuracy implies a correspondingly large term.
+Here, an error of approximation less than $1/(2 F_{n-2}^2)$ is enough to guarantee that the fraction on the right-hand side is a convergent to the continued fraction of the left-hand side; further accuracy implies a correspondingly large term.
 
 In this paper, we ask what happens when we vary the exponent $k$ as well as the Fibonacci-type recurrence under consideration.
 \begin{qn}\label{qn:main}
@@ -170,17 +165,17 @@ In this paper, we ask what happens when we vary the exponent $k$ as well as the 
 It is too much to expect orderly results for all recurrence parameters $a$ and $b$. For instance, taking $a = 2$, $b = 5$, we have, already for $k = 1$:
 \begin{equation} \label{eq:chaos}
   \begin{aligned}
-    u_{10}/u_{9}  &= [3; \mathbf{2, 4}, 3, 1, 4, 1, 20, 1, 2]                    \\
-    u_{11}/u_{10} &= [3; \mathbf{2, 4}, 1, 1, 7, 107, 3]                         \\
-    u_{12}/u_{11} &= [3; \mathbf{2, 4, 2}, 2, 2, 4, 21, 3, 1, 3]                 \\
-    u_{13}/u_{12} &= [3; \mathbf{2, 4, 2}, 6, 2, 5, 1, 3, 2, 4, 1, 6]            \\
-    u_{14}/u_{13} &= [3; \mathbf{2, 4, 2}, 3, 1, 10, 1, 6, 2, 4, 3, 2, 1, 2]     \\
-    u_{15}/u_{14} &= [3; \mathbf{2, 4, 2, 4}, 1, 2, 1, 1, 36, 4, 5, 1, 1, 1, 3]  \\
-    u_{16}/u_{15} &= [3; \mathbf{2, 4, 2, 4, 2}, 1, 8, 7, 4, 29, 5, 2]           \\
-    u_{17}/u_{16} &= [3; \mathbf{2, 4, 2, 4, 2}, 43, 1, 2, 4, 2, 5, 2, 3, 2, 3].
+    u_{10}/u_{9}  &= [3, \mathbf{2, 4}, 3, 1, 4, 1, 20, 1, 2]                    \\
+    u_{11}/u_{10} &= [3, \mathbf{2, 4}, 1, 1, 7, 107, 3]                         \\
+    u_{12}/u_{11} &= [3, \mathbf{2, 4, 2}, 2, 2, 4, 21, 3, 1, 3]                 \\
+    u_{13}/u_{12} &= [3, \mathbf{2, 4, 2}, 6, 2, 5, 1, 3, 2, 4, 1, 6]            \\
+    u_{14}/u_{13} &= [3, \mathbf{2, 4, 2}, 3, 1, 10, 1, 6, 2, 4, 3, 2, 1, 2]     \\
+    u_{15}/u_{14} &= [3, \mathbf{2, 4, 2, 4}, 1, 2, 1, 1, 36, 4, 5, 1, 1, 1, 3]  \\
+    u_{16}/u_{15} &= [3, \mathbf{2, 4, 2, 4, 2}, 1, 8, 7, 4, 29, 5, 2]           \\
+    u_{17}/u_{16} &= [3, \mathbf{2, 4, 2, 4, 2}, 43, 1, 2, 4, 2, 5, 2, 3, 2, 3].
   \end{aligned}
 \end{equation}
-As shown in bold, there is an initial periodic patch converging to the limiting value $\alpha = [3; \overline{2,4}]$, but the rest of the terms are apparently random. Of course, \emph{proving} that the terms obey the Gauss--Kuzmin distribution (which governs the continued fraction of a random real number) is not necessarily easy.
+As shown in bold, there is an initial periodic patch converging to the limiting value $\alpha = [3, \overline{2,4}]$, but the rest of the terms are apparently random. Of course, \emph{proving} that the terms obey the Gauss--Kuzmin distribution (which governs the continued fraction of a random real number) is not necessarily easy.
 
 We therefore restrict to the case $b = \pm 1$ for the bulk of the paper. However, the necessary and sufficient condition for most (but not all) of the results is $b \mid a^2$, as we will discuss at the end of the paper.
 
@@ -220,14 +215,7 @@ This paper studies the properties of Fibonacci numbers and allied recurrences, w
 Mathematics was never solely about proving or disproving conjectures; and the purpose of this paper is not, primarily, to prove new theorems. Rather, I present it as a small gift in the \emph{formation of the mathematical sense,} even of the \emph{artistic sense} within mathematics. The questions ``What objects should we study? What operations should we apply to them? What results are noteworthy if true?'' are fundamentally not reducible to mechanical calculation. The danger of AI to mathematics is not so much that it will do our research for us; it is that too many people will stop caring whether research gets done at all. And that is not such a happy future. Already, it is becoming clear that the best workers in any field, assisted by AI, are those with track records as good workers before AI (often coupled with the adaptability to incorporate AI into the workflow). This includes valuable work in pure and applied mathematics. Let works like this one keep the flame of interest alive!
 
 \subsection{Conventions}
-In this paper, all continued fractions will be simple continued fractions $[a_0; a_1, \ldots, a_n]$ or $[a_0; a_1, a_2, \ldots]$ with positive integer terms $a_i$, $i \geq 1$. We allow $a_0 \in \ZZ$. We do \emph{not} assume that the last term $a_n$ is at least $2$: each rational number has two continued fraction expansions, and we reserve the right to display the choice yielding a more elegant pattern, as we have been doing since the first page of the article.
-
-\subsection{Acknowledgements}
-I thank Steven J.\ Miller and my colleagues at the Center for Communications Research for helpful advice.
-
-The mathematical proofs in this article are based on arguments generated by ChatGPT 6 Astra, entirely rewritten by the author.
-
-The main theorem of this paper (Theorem \ref{thm:main_intro}), along with Exercises \ref{exer:main_gen} and \ref{exer:invisible}, have been autoformalized in Lean using ChatGPT 6 Astra and Claude 5.5 Opus. The formalizations are accessible on the author's GitHub repository (\url{https://github.com/emo916math/fib-cf/})
+In this paper, all continued fractions will be simple continued fractions $[a_0, a_1, \ldots, a_n]$ or $[a_0, a_1, a_2, \ldots]$ with positive integer terms $a_i$, $i \geq 1$. We allow $a_0 \in \ZZ$. We do \emph{not} assume that the last term $a_n$ is at least $2$: each rational number has two continued fraction expansions, and we reserve the right to display the choice yielding a more elegant pattern, as we have been doing since the first page of the article.
 
 \section{Pad\'e approximations and monster terms} \label{sec:pade_monster}
 One of the key tools for explaining the patterns observed above is \emph{Pad\'e approximation}, a version of Diophantine approximation for functions which we briefly recall here. Classically, Pad\'e approximation seeks to express
@@ -240,11 +228,11 @@ $\deg P\leq m$, $\deg Q\leq n$. For generic $f$, one can achieve contact order
 the approximant $P/Q$ is unique if it exists
 \cite{WikipediaPade,Baker2012}. The Pad\'e approximants are the convergents of a certain nonsimple continued fraction, and in many cases they leave a footprint in the corresponding simple continued fraction. For instance, in classical expansions such as
 \begin{equation}
-  e^{\frac{1}{1000}} = [1; \mathbf{999}, 1, 1, \mathbf{2999}, 1, 1, \mathbf{4999}, 1, 1, \mathbf{6999}, \ldots]
+  e^{\frac{1}{1000}} = [1, \mathbf{999}, 1, 1, \mathbf{2999}, 1, 1, \mathbf{4999}, 1, 1, \mathbf{6999}, \ldots]
 \end{equation}
 (see \cite{Cohn06,McCabe09}), as well as more fleeting patterns like
 \begin{equation}
-  \sqrt{10000^2 + 3} = [10000; \mathbf{6666}, 1, 2, \mathbf{2221}, 1, 8, \mathbf{740}, 1, 1, 1, 2, 2, 1, \mathbf{246}, 4, 1, 3, 4, \mathbf{82}, 14, 3, 2, 2, \mathbf{27}, \ldots],
+  \resizebox{.96\linewidth}{!}{$\displaystyle \sqrt{10000^2 + 3} = [10000, \mathbf{6666}, 1, 2, \mathbf{2221}, 1, 8, \mathbf{740}, 1, 1, 1, 2, 2, 1, \mathbf{246}, 4, 1, 3, 4, \mathbf{82}, 14, 3, 2, 2, \mathbf{27}, \ldots]$},
 \end{equation}
 the large terms shown in bold measure the accuracy of successive Pad\'e approximants to the appropriate function.
 
@@ -301,14 +289,15 @@ An unusually accurate Pad\'e approximant exists precisely when the linear system
 \end{proof}
 For fixed $k$ and $i$, $\Delta_{k,i} = \det \mathbf{C}_{k,i}$ is a polynomial in $a$ and $b$. Note that $\Delta_{k,0} = \Delta_{k,k} = 1$. For a telling example,
 \begin{equation} \label{eq:Delta_factored}
-  \begin{gathered}
-    \Delta_{5,2}(a,b) = \begin{vmatrix}
+  \begin{aligned}
+    \Delta_{5,2}(a,b) &= \begin{vmatrix}
       a^2 - 2b & 2ab & b^2 \\
       -2a & a^2 - 2b & 2ab \\
       1 & -2a & a^2 - 2b
-    \end{vmatrix} = a^6 + 2 a^4 b + 3 a^2 b^2 - 6 b^3
-    = (a^2-b)(a^4+3a^2b+6b^2),
-  \end{gathered}
+    \end{vmatrix} \\
+    &= a^6 + 2 a^4 b + 3 a^2 b^2 - 6 b^3\\
+    &= (a^2-b)(a^4+3a^2b+6b^2),
+  \end{aligned}
 \end{equation}
 and the vanishing of the factor $a^2 - b$ at $a = b = 1$ corresponds to the Pad\'e approximant \eqref{eq:fib_5_error} and thus to the monster terms in \eqref{eq:fib_5_table}. The homogeneity is already noticeable:
 \begin{lem}\label{lem:Delta_homog}
@@ -319,7 +308,7 @@ and the vanishing of the factor $a^2 - b$ at $a = b = 1$ corresponds to the Pad\
       - a b^{\frac{i(k-i) - 1}{2}} \delta_{k,i}(a^2/b), & $i(k-i)$ odd
     \end{cases*}
   \end{equation}
-  where $\delta$ is a monic polynomial of degree $\floor{i(k-i)/2}$. Consequently, for $a, b \neq 0$, we can have $\Delta_{k,i} = 0$ only if $b \mid a^2$.
+  where $\delta_{k,i}(t)$ is a monic polynomial of degree $\floor{i(k-i)/2}$. Consequently, for $a, b \neq 0$, we can have $\Delta_{k,i} = 0$ only if $b \mid a^2$.
 \end{lem}
 \begin{proof}
   Give the polynomial ring $\ZZ[a,b]$ the grading where $\deg a = 1$ and $\deg b = 2$. Then each $c_j$ is homogeneous of degree $j$, so $\Delta_{k,i}$ is homogeneous of degree $i(k-i)$. This shows that no terms can occur other than the ones appearing on the right-hand side of \eqref{eq:Delta_cases}.
@@ -457,13 +446,14 @@ Three rings $R$ will be of use to us: $\ZZ$, $\QQ$, and $K = \QQ(\alpha) = \QQ(\
       \boldsymbol{\Phi}_i = \big((X - a Y) \mathbf{I}_2 + Y \mathbf{T}_0\big)\big((X - a Y) \mathbf{I}_2 + Y \mathbf{T}_1\big) \cdots \big((X - a Y) \mathbf{I}_2 + Y \mathbf{T}_{i-1} \big),
     \end{equation}
     so
-    \begin{equation}
+    \begin{equation*}
       \begin{aligned}
-        \mathbf{U}_i(n) &= \boldsymbol{\Phi}_i\left(u_{n+1}, u_n\right) \\
-        &= \big((u_{n+1} - a u_n) \mathbf{I}_2 + u_n \mathbf{T}_0\big)\big((u_{n+1} - a u_n) \mathbf{I}_2 + u_n \mathbf{T}_1\big) \cdots \big((u_{n+1} - a u_n) \mathbf{I}_2 + u_n \mathbf{T}_{i - 1}\big) \\
-        &= \big(b u_{n-1} \mathbf{I}_2 + u_n \mathbf{T}_0\big) \big(b u_{n-1} \mathbf{I}_2 + u_n \mathbf{T}_1\big) \cdots \big(b u_{n-1} \mathbf{I}_2 + u_n \mathbf{T}_{i-1}\big)
+        &\mathbf{U}_i(n) \\
+        &= \boldsymbol{\Phi}_i\left(u_{n+1}, u_n\right) \\
+        &= \big((u_{n+1}\!-\! a u_n) \mathbf{I}_2\!+\!u_n \mathbf{T}_0\big)\big((u_{n+1}\!-\!a u_n) \mathbf{I}_2\!+\!u_n \mathbf{T}_1\big) \cdots \big((u_{n+1}\!-\!a u_n) \mathbf{I}_2\!+\!u_n \mathbf{T}_{i - 1}\big) \\
+        &= \big(b u_{n-1} \mathbf{I}_2 + u_n \mathbf{T}_0\big) \big(b u_{n-1} \mathbf{I}_2 + u_n \mathbf{T}_1\big) \cdots \big(b u_{n-1} \mathbf{I}_2 + u_n \mathbf{T}_{i-1}\big).
       \end{aligned}
-    \end{equation}
+    \end{equation*}
     It remains to show that
     \begin{equation} \label{eq:T_powers}
       \mathbf{T}_i^n = b u_{n-1}\mathbf{I}_2 + u_n \mathbf{T}_i.
@@ -616,7 +606,7 @@ Let $\W$ be the submonoid of $\GL_2\ZZ$ generated by the matrices
     a & 1 \\ 1 & 0
   \end{bmatrix}, \qquad a \in \ZZ_{>0}.
 \end{equation}
-Then each $\mathbf{W} \in \W$ can be represented by a continued fraction word: $\mathbf{W} = [a_1, a_2, \ldots, a_n] = [a_1][a_2]\cdots [a_n]$. Using the uniqueness of continued fraction expansions, it is easy to see that $\W$ is freely generated \cite[Remarque 2.6]{Mercat13}, that is, each $\mathbf{W} \in \W$ corresponds to a unique continued-fraction word $[a_1, a_2, \ldots, a_n]$, and we freely conflate a word with its corresponding matrix. Thus a word of integers $[a_1, \ldots, a_n]$ can denote one of three objects: a continued fraction, a matrix in $\GL_2 \ZZ$, or a M\"obius transformation in $\PGL_2 \ZZ$ acting on the projective line by $x \mapsto [a_1; a_2,\ldots, a_n, x]$. The concatenation operations on these three types of objects are compatible, and context will determine how a word is being used.
+Then each $\mathbf{W} \in \W$ can be represented by a continued fraction word: $\mathbf{W} = [a_1, a_2, \ldots, a_n] = [a_1][a_2]\cdots [a_n]$. Using the uniqueness of continued fraction expansions, it is easy to see that $\W$ is freely generated \cite[Remarque 2.6]{Mercat13}, that is, each $\mathbf{W} \in \W$ corresponds to a unique continued-fraction word $[a_1, a_2, \ldots, a_n]$, and we freely conflate a word with its corresponding matrix. Thus a word of integers $[a_1, \ldots, a_n]$ can denote one of three objects: a continued fraction, a matrix in $\GL_2 \ZZ$, or a M\"obius transformation in $\PGL_2 \ZZ$ acting on the projective line by $x \mapsto [a_1, a_2,\ldots, a_n, x]$. The concatenation operations on these three types of objects are compatible, and context will determine how a word is being used.
 
 If $\sigma \geq 1$ is a real number, then a continued fraction expansion of $\sigma$ begins with $\mathbf{W}$ if and only if $\mathbf{W}^{-1}(\sigma) \in [1,\infty]$; and if $\mathbf{W}^{-1}(\sigma) = \infty$, then $\mathbf{W}$ is one of the two continued-fraction expansions of $\sigma$. The $\sigma \in \RR$ with purely periodic continued fractions $\sigma = [\overline{\mathbf{W}}]$ are, as is well known, those quadratic irrationals $\sigma > 1$ for which $-1 < \bar\sigma < 0$.
 
@@ -642,7 +632,12 @@ Note that
 \end{equation}
 By Lemma \ref{lem:G_integral}, if $m_i \mid m$, then $\mathbf{G}_i(n, m) \in \GL_2\ZZ$ so the periodic part of $\eta_i(n)$ depends only on $n$ modulo $m_i$. On the other hand, since $\xi_i$ is an eigenvector for $\mathbf{T}_i$,
 \begin{equation}\label{eq:G_i+1}
-  \mathbf{G}_{i+1}(n, m) \eta_i(n) = \mathbf{G}_{i+1}(n, m) \mathbf{U}_i(n) \mathbf{T}_i^n \xi_i = \mathbf{G}_{i+1}(n, m) \mathbf{U}_{i+1}(n) \xi_i = \mathbf{U}_{i+1}(n+m)\xi_i = \eta_i(n+m).
+  \begin{aligned}
+    \mathbf{G}_{i+1}(n, m) \eta_i(n)
+    &= \mathbf{G}_{i+1}(n, m) \mathbf{U}_i(n) \mathbf{T}_i^n \xi_i
+     = \mathbf{G}_{i+1}(n, m) \mathbf{U}_{i+1}(n) \xi_i \\
+    &= \mathbf{U}_{i+1}(n+m)\xi_i = \eta_i(n+m).
+  \end{aligned}
 \end{equation}
 Consequently, the periodic part $\mathbf{P}_{i,n}$ of the continued fraction for $\eta_i(n)$ also depends only on $n$ modulo $m_{i+1}$, and hence only on $n$ modulo $\gcd(m_i,m_{i+1}) = g_i$. Let $\mathbf{P}_{i,n}$ be the least period of the continued fraction for $\eta_i(n)$, which is unique up to cyclically permuting the terms and only depends on $n$ modulo $g_i$. This will serve as our patch word.
 
@@ -845,7 +840,8 @@ which, usefully, fixes $\infty$. Since $m_k = 1$, this choice determines $\mathb
       \left(\frac{u_{n+1}}{u_n}\right)^k &=
       \left(\prod_{i=0}^{k-1} \mathbf{T}_i^n\right) (\infty) \\
       &= \left(\prod_{i = 0}^{k-1} \mathbf{U}_i(n_i)^{-1} \mathbf{H}_i^+(n_i) \mathbf{P}_{i,n_i}^{e_i(n)} \mathbf{H}_i^-(n_{i+1})^{-1} \mathbf{U}_{i+1}(n_{i+1}) \right)(\infty) \\
-      &= \mathbf{U}_0(0)^{-1} \mathbf{H}_0^{+}(0) \mathbf{P}_{0,0}^{e_0(n)} \left(\prod_{i=1}^{k-1} \mathbf{H}_{i-1}^-(n_i)^{-1} \mathbf{U}_{i}(n_i) \mathbf{U}_{i}(n_i)^{-1} \mathbf{H}_{i}^+(n_i) \mathbf{P}_{i,n_i}^{e_i(n)}\right) \mathbf{H}_{k-1}^-(n_k)^{-1} \mathbf{U}_k(n_k)(\infty) \\
+      &= \mathbf{U}_0(0)^{-1} \mathbf{H}_0^{+}(0) \mathbf{P}_{0,0}^{e_0(n)} \left(\prod_{i=1}^{k-1} \mathbf{H}_{i-1}^-(n_i)^{-1} \mathbf{U}_{i}(n_i) \mathbf{U}_{i}(n_i)^{-1} \mathbf{H}_{i}^+(n_i) \mathbf{P}_{i,n_i}^{e_i(n)}\right) \times \\
+      & \qquad \times \mathbf{H}_{k-1}^-(n_k)^{-1} \mathbf{U}_k(n_k)(\infty) \\
       &= \mathbf{H}_0^+(0) \mathbf{P}_{0,0}^{e_0(n)} \left(\prod_{i=1}^{k-1} \mathbf{H}_{i-1}^-(n_i)^{-1}  \mathbf{H}_i^+(n_i) \mathbf{P}_{i,n_i}^{e_i(n)}\right) \mathbf{H}_{k-1}^-(0)^{-1} (\infty) \\
       &= \mathbf{J}_{0,0} \mathbf{P}_{0,0}^{e_0(n)} \left(\prod_{i=1}^{k-1} \mathbf{J}_{i,n} \mathbf{P}_{i,n}^{e_i(n)} \right) (\infty),
     \end{aligned}
@@ -866,21 +862,21 @@ The restriction $b = \pm 1$ in this proof was mainly to decrease the amount of b
     \item If $\Delta_{k,i}(a,b) = 0$ for some $i$, then for all sufficiently large $n$, the power $(u_{n+1}/u_n)^k$ has a continued fraction with a ``monster term\kern-1pt'' $M$ bounded below and above by constant multiples of $|\rho|^n$.
     \item If, on the other hand, $\Delta_{k,i}(a,b) \neq 0$ for all $i$, then for $1 \leq i \leq k$, there are positive integers $m_i$ with the following property. For $n$ sufficiently large, $(u_{n+1}/u_n)^k$ has a continued fraction with a patches-and-junctions decomposition
     \begin{equation*}
-      \mathbf{J}_{0,0} \mathbf{P}_{0,0}^{e_0(n)} \mathbf{J}_{1, n \bmod m_1} \mathbf{P}_{1, n \bmod g_1}^{e_1(n)} \mathbf{J}_{2, n \bmod m_2} \cdots \mathbf{J}_{k-1, n \bmod m_{k-1}} \mathbf{P}_{k-1, n \bmod g_{k-1}}^{e_{k-1}(n)} \mathbf{J}_{k, n \bmod m_k}
+      \resizebox{\linewidth}{!}{$\displaystyle \mathbf{J}_{0,0} \mathbf{P}_{0,0}^{e_0(n)} \mathbf{J}_{1, n \bmod m_1} \mathbf{P}_{1, n \bmod g_1}^{e_1(n)} \mathbf{J}_{2, n \bmod m_2} \cdots \mathbf{J}_{k-1, n \bmod m_{k-1}} \mathbf{P}_{k-1, n \bmod g_{k-1}}^{e_{k-1}(n)} \mathbf{J}_{k, n \bmod m_k}$}
     \end{equation*}
     where the continued-fraction words $\mathbf{P}_{i,n}$, $\mathbf{J}_{i,n}$ depend only on $n$ modulo $g_i$ and $m_i$ respectively, with $g_i = \gcd\{m_i,m_{i+1}\}$, and the number $e_i(n)$ of repetitions within each patch is a linear function of $n$ when $n$ is in a fixed congruence class modulo $\lcm\{m_i, m_{i+1}\}$. In particular, the terms of the continued fraction remain bounded as $n$ grows.
     \item In this case, sufficient (though not necessarily minimal) values for $m_i$ can be computed as follows. Let $\boldsymbol{\Phi}_i(X,Y)$ be the matrix of Pad\'e approximants from Lemma \ref{lem:Phi}. For
     \[
-      \mathbf{A} = \left[\sum_{\ell=0}^i a_{j,k,\ell} X^{i-\ell} Y^\ell \right]_{j,k=1}^2 \in \Mat^{2\times2} \QQ[X,Y]
+      \boldsymbol\Phi = \left[\sum_{\ell=0}^i a_{j,k,\ell} X^{i-\ell} Y^\ell \right]_{j,k=1}^2 \in \Mat^{2\times2} \QQ[X,Y]
     \]
-    a matrix of homogeneous rational polynomials of degree $i$ with $\mathbf{A}(1,0) = \mathbf{I}_2$, let $c (\mathbf{A})$ be the least common denominator of the $2 \times 2$ minors of the $(2i + 2) \times 2$ matrix
+    a matrix of homogeneous rational polynomials of degree $i$ with $\boldsymbol\Phi(1,0) = \mathbf{I}_2$, let $c (\boldsymbol\Phi)$ be the least common denominator of the $2 \times 2$ minors of the $(2i + 2) \times 2$ matrix
     \[
       \begin{bmatrix}
         a_{1,1,0} & a_{1,1,1} & \cdots & a_{1,1,i} & a_{2,1,0} & a_{2,1,1} & \cdots & a_{2,1,i} \\
         a_{1,2,0} & a_{1,2,1} & \cdots & a_{1,2,i} & a_{2,2,0} & a_{2,2,1} & \cdots & a_{2,2,i}
       \end{bmatrix}^\top
     \]
-    whose entries are the coefficients of $\mathbf{A}$. Equivalently, $c(\mathbf{A})$ is the least positive integer determinant of a matrix $\mathbf{C} \in \Mat^{2\times 2}\ZZ$ for which $\mathbf{A}\mathbf{C} \in \Mat^{2\times 2}\ZZ[X,Y]$. Then $m_i$, $1 \leq i \leq k$, may be taken to be the least positive even integer $2m$ for which
+    whose entries are the coefficients of $\boldsymbol\Phi$. Equivalently, $c(\boldsymbol\Phi)$ is the least positive integer determinant of a matrix $\mathbf{C} \in \Mat^{2\times 2}\ZZ$ for which $\boldsymbol\Phi\mathbf{C} \in \Mat^{2\times 2}\ZZ[X,Y]$. Then $m_i$, $1 \leq i \leq k$, may be taken to be the least positive even integer $2m$ for which
     \[
       \lcm \left\{c\big(\boldsymbol{\Phi}_i(X, a Y/b)\big), \frac{1}{t^i} c\big(\boldsymbol{\Phi}_i(X, Y/a)\big)\right\} \mathop{\Bigg\vert} \frac{u_{2m}}{ab^{m-1}},
     \]
@@ -906,6 +902,8 @@ to the one noted in the introduction \eqref{eq:fib_5_table}, which are listed
 in Table \ref{tab:monster}.
 
 \begin{table}[ht]
+  \caption{The four known cases in which $(u_{n+1}/u_n)^k$ displays a monster term}
+  \label{tab:monster}
   \begin{equation*}
     \begin{array}{c|c|c|c}
       k&i&\delta_{k,i}(t)&t=a^2/b\\
@@ -916,20 +914,21 @@ in Table \ref{tab:monster}.
       6&3&(t-3)(t^3+3t^2+18t+18)&3
     \end{array}
   \end{equation*}
-  \caption{The four known cases in which $(u_{n+1}/u_n)^k$ displays a monster term}
-  \label{tab:monster}
 \end{table}
 
-Each entry yields a one-parameter family of $(a,b)$. For instance, for the last entry in the table, we may take $a=b=3$ and get a monster of size $M\asymp |\rho|^n = \big((5+\sqrt{21})/2\big)^n$:
+Each entry yields a one-parameter family of $(a,b)$. For instance, for the first entry in the table, we may take $a=b=2$ and get a monster of size $M\asymp |\rho|^n = \big(2 + \sqrt{3}\big)^n$, which appears at or near the end of the continued fraction, as $i = k - 1$:
 \begin{equation*}
-  \resizebox{\textwidth}{!}{$\displaystyle\begin{aligned}
-    (u_{13}/u_{12})^6 &= [2969,1,3,13,7,1,8,1,1,4,2,1,6,10,1,\mathbf{320340},21,7,2,1,1,23,4,15,1,1,16,1,2] \\
-    (u_{14}/u_{13})^6 &= [2969,1,3,13,1,1,1,9,1,3,1,1,8,7,1,6,1,4,\mathbf{1534845},1,1,14,6,2,6,1,1,2,1,8,1,1,1,2,1,56,1,5,7,1,2] \\
-    (u_{15}/u_{14})^6 &= [2969,1,3,13,1,1,5,2,3,2,3,1,2,1,8,3,1,30,1,\mathbf{7353886},1,2,2,1,2,4,7,2,6,1,1,2,1,8,1,3,1,5,1,1,16,1,2] \\
-    (u_{16}/u_{15})^6 &= [2969,1,3,13,1,1,3,3,3,2,1,3,1,5,1,1,1,3,3,1,1,1,16,1,\mathbf{35234591},1,2,11,1,5,2,59,1,31,16,519,1,1,7,3].
-  \end{aligned}$}
+  \begin{aligned}
+    (u_{10}/u_{9 })^3 &= [20, 2, 1, 1, 4, 4, \mathbf{18461}, 2] \\
+    (u_{11}/u_{10})^3 &= [20, 2, 1, 1, 4, 1, 2, 3, \mathbf{34450}] \\
+    (u_{12}/u_{11})^3 &= [20, 2, 1, 1, 4, 1, 1, 3, \mathbf{1028560}] \\
+    (u_{13}/u_{12})^3 &= [20, 2, 1, 1, 4, 1, 1, 1, 1, 7, \mathbf{479830}] \\
+    (u_{14}/u_{13})^3 &= [20, 2, 1, 1, 4, 1, 1, 2, 9, 1, \mathbf{3581499}, 2] \\
+    (u_{15}/u_{14})^3 &= [20, 2, 1, 1, 4, 1, 1, 2, 27, 1, \mathbf{6683170}].
+  \end{aligned}
 \end{equation*}
-Further computation up to $k = 23$ has revealed that no further $\delta_{k,i}(t)$ has an integer root, apart from extraneous roots at $t = -1,-2,-3$ which correspond to recurrences with non-real $\alpha$. We accordingly conjecture that the list is complete:
+
+Further computation up to $k = 23$ has revealed that no further $\delta_{k,i}(t)$ has an integer root, apart from extraneous roots at $t = -1,-2,-3$ which correspond to recurrence polynomials $h$ with non-real roots $\alpha$. We accordingly conjecture that the list is complete:
 \begin{conj}
   The only $(a,b,k)$ for which the continued fraction of $(u_{n+1}/u_n)^k$ has a monster term are the four cases shown in Table \ref{tab:monster}.
 \end{conj}
@@ -973,97 +972,101 @@ We end with a deliberately vague question.
   Why are all junctions so short? In \eqref{eq:fib_4}, for instance, each junction is at most three terms (shown in bold), when allowing patches to begin and end anywhere in the cycle. Experimentally, as $k$ increases, the patch lengths skyrocket while the junctions commonly have only one or two terms and can often be empty (but not invisible, the two neighboring patches being distinguishable).
 \end{qn}
 
-\newcommand{\etalchar}[1]{$^{#1}$}
-\begin{thebibliography}{CCK{\etalchar{+}}25}
+\section*{Acknowledgments}
+I thank Steven J.\ Miller and my colleagues at the Center for Communications Research for helpful advice.
 
-  \bibitem[Ara\etalchar{+}26]{ArachchiEtAl2026}
-  S.~U. Kalansuriya Arachchi, H{\`u}ng Vi{\d{\^e}}t Chu, Jiasen Liu,
-  Qitong Luan, Rukshan Marasinghe, and Steven~J. Miller.
-  \newblock On a pair of Diophantine equations.
-  \newblock In \emph{Combinatorial and Additive Number Theory VII},
-  Springer Proceedings in Mathematics \& Statistics, 2026.
-  \newblock \url{https://arxiv.org/abs/2309.04488}.
+\section*{Funding}
+No funding was obtained for the present work. The author has no conflict of interest.
 
-  \bibitem[Bak12]{Baker2012}
-  George~A. Baker, Jr.
-  \newblock {Pad\'e} approximant.
-  \newblock {\em Scholarpedia}, 7(6):9756, 2012.
-  \newblock \url{https://doi.org/10.4249/scholarpedia.9756}.
+\section*{Declaration of generative AI use}
+The mathematical proofs in this article are based on arguments generated by ChatGPT 6 Astra, entirely rewritten by the author. 
 
-  \bibitem[BW10]{Beals2012PDE}
-  Richard Beals and Roderick Wong.
-  \newblock \emph{Special Functions: A Graduate Text}.
-  \newblock Cambridge University Press, 2010.
-  \newblock \url{https://doi.org/10.1017/CBO9780511762543}.
+\section*{Data availability statement}
+This project does not make use of any data set.
 
-  \bibitem[CCK{\etalchar{+}}25]{ChenEtAl2025}
-  Xuyuan Chen, H{\`u}ng~Vi{\d{\^e}}t Chu, Fadhlannafis~K. Kesumajana, Dongho Kim,
-  Liran Li, Steven~J. Miller, Junchi Yang, and Chris Yao.
-  \newblock A pair of {Diophantine} equations involving the {Fibonacci} numbers.
-  \newblock {\em Fibonacci Quarterly}, 63(3):542--553, 2025.
+The main theorem (Theorem \ref{thm:main_intro}) and Exercises \ref{exer:main_gen} and \ref{exer:invisible} have been autoformalized in Lean using ChatGPT 6 Astra and Claude 5.5 Opus. The Lean formalizations, as well as Python code suited for further exploration, are available at \url{https://github.com/emo916math/fib-cf/}.
 
-  \bibitem[Chu20]{Chu2020}
-  H{\`u}ng Vi{\d{\^e}}t Chu.
-  \newblock Representation of $\frac12(F_n-1)(F_{n+1}-1)$ and
-  $\frac12(F_n-1)(F_{n+2}-1)$.
-  \newblock \emph{Fibonacci Quarterly}, 58(4):334--339, 2020.
-  \newblock \url{https://arxiv.org/abs/2001.08066}.
+\begin{thebibliography}{99}
 
-  \bibitem[CGG\etalchar{+}26]{ChuGulecha2026}
-  H{\`u}ng Vi{\d{\^e}}t Chu, Rishabh Gulecha, Sicheng Guo,
-  Nathanael Johnson, Steven~J. Miller, and Yeju Shin.
-  \newblock A pair of Diophantine equations and Fibonacci-like sequences.
-  \newblock \emph{Fibonacci Quarterly}, 2026.
-  \newblock \url{https://doi.org/10.1080/00150517.2026.2641097}.
+\bibitem{Baker2012}
+Baker, G. A., Jr. (2012).
+Pad\'e approximant.
+\emph{Scholarpedia} 7(6): 9756.
+\url{https://doi.org/10.4249/scholarpedia.9756}.
 
-  \bibitem[Coh06]{Cohn06}
-  Henry Cohn.
-  \newblock A short proof of the simple continued fraction expansion of $e$.
-  \newblock \emph{American Mathematical Monthly}, 113(1):57--62, 2006.
-  \newblock \url{https://arxiv.org/abs/math/0601660}.
+\bibitem{Beals2012PDE}
+Beals, R., and Wong, R. (2010).
+\emph{Special Functions: A Graduate Text}.
+Cambridge University Press.
+\url{https://doi.org/10.1017/CBO9780511762543}.
 
-  \bibitem[Fre06]{French2006}
-  Christopher~P. French.
-  \newblock Fifth roots of {Fibonacci} fractions.
-  \newblock {\em Fibonacci Quarterly}, 44(3):209--215, 2006.
-  \newblock \url{https://www.fq.math.ca/Papers1/44-3/quartfrench03_2006.pdf}.
+\bibitem{ChenEtAl2025}
+Chen, X., Chu, H. V., Kesumajana, F. K., Kim, D., Li, L., Miller, S. J., Yang, J., and Yao, C. (2025).
+A pair of Diophantine equations involving the Fibonacci numbers.
+\emph{Fibonacci Quart.} 63(3): 542--553.
 
-  \bibitem[McC09]{McCabe09}
-  J.~H. McCabe.
-  \newblock On the Pad{\'e} table for $e^x$ and the simple continued fractions
-  for $e$ and $e^{L/M}$.
-  \newblock \emph{The Ramanujan Journal}, 19(1):95--105, 2009.
-  \newblock \url{https://doi.org/10.1007/s11139-008-9134-0}.
+\bibitem{Chu2020}
+Chu, H. V. (2020).
+Representation of $\frac12(F_n-1)(F_{n+1}-1)$ and $\frac12(F_n-1)(F_{n+2}-1)$.
+\emph{Fibonacci Quart.} 58(4): 334--339.
+\url{https://arxiv.org/abs/2001.08066}.
 
-  \bibitem[Mer13]{Mercat13}
-  Paul Mercat.
-  \newblock Construction de fractions continues p\'eriodiques uniform\'ement born\'ees.
-  \newblock \emph{Journal de Th\'eorie des Nombres de Bordeaux}, 25(1):111--146, 2013.
-  \newblock \url{https://doi.org/10.5802/jtnb.829}.
+\bibitem{ChuGulecha2026}
+Chu, H. V., Gulecha, R., Guo, S., Johnson, N., Miller, S. J., and Shin, Y. (2026).
+A pair of Diophantine equations and Fibonacci-like sequences.
+\emph{Fibonacci Quart.}
+\url{https://doi.org/10.1080/00150517.2026.2641097}.
 
-  \bibitem[Sid80]{Sidi1980}
-  Avram Sidi.
-  \newblock Some aspects of two-point {Pad\'e} approximants.
-  \newblock {\em Journal of Computational and Applied Mathematics}, 6(1):9--17,
-  1980.
-  \newblock \url{https://doi.org/10.1016/0771-050X(80)90012-1}.
+\bibitem{Cohn06}
+Cohn, H. (2006).
+A short proof of the simple continued fraction expansion of $e$.
+\emph{Amer. Math. Monthly} 113(1): 57--62.
+\url{https://arxiv.org/abs/math/0601660}.
 
-  \bibitem[{Wik}]{WikipediaPade}
-  {Wikipedia contributors}.
-  \newblock {Pad\'e} approximant.
-  \newblock Wikipedia,
-  \url{https://en.wikipedia.org/wiki/Pad\%C3\%A9_approximant}.
-  \newblock Accessed September 16, 2026.
+\bibitem{French2006}
+French, C. P. (2006).
+Fifth roots of Fibonacci fractions.
+\emph{Fibonacci Quart.} 44(3): 209--215.
+\url{https://www.fq.math.ca/Papers1/44-3/quartfrench03_2006.pdf}.
 
-  \bibitem[Wol05]{Wolfram2005SpecialFunctions}
-  Stephen Wolfram.
-  \newblock The history and future of special functions.
-  \newblock Wolfram Technology Conference, 2005.
-  \newblock \url{https://www.stephenwolfram.com/publications/history-future-special-functions/}.
+\bibitem{ArachchiEtAl2026}
+Kalansuriya Arachchi, S. U., Chu, H. V., Liu, J., Luan, Q., Marasinghe, R., and Miller, S. J. (2026).
+On a pair of Diophantine equations.
+In \emph{Combinatorial and Additive Number Theory VII}, Springer Proceedings in Mathematics \& Statistics.
+\url{https://arxiv.org/abs/2309.04488}.
+
+\bibitem{McCabe09}
+McCabe, J. H. (2009).
+On the Pad\'e table for $e^x$ and the simple continued fractions for $e$ and $e^{L/M}$.
+\emph{Ramanujan J.} 19(1): 95--105.
+\url{https://doi.org/10.1007/s11139-008-9134-0}.
+
+\bibitem{Mercat13}
+Mercat, P. (2013).
+Construction de fractions continues p\'eriodiques uniform\'ement born\'ees.
+\emph{J. Th\'eor. Nombres Bordeaux} 25(1): 111--146.
+\url{https://doi.org/10.5802/jtnb.829}.
+
+\bibitem{Sidi1980}
+Sidi, A. (1980).
+Some aspects of two-point Pad\'e approximants.
+\emph{J. Comput. Appl. Math.} 6(1): 9--17.
+\url{https://doi.org/10.1016/0771-050X(80)90012-1}.
+
+\bibitem{WikipediaPade}
+Wikipedia contributors (2026).
+Pad\'e approximant.
+\emph{Wikipedia}. Accessed September 16, 2026.
+\url{https://en.wikipedia.org/wiki/Pad\%C3\%A9_approximant}.
+
+\bibitem{Wolfram2005SpecialFunctions}
+Wolfram, S. (2005).
+The history and future of special functions.
+Wolfram Technology Conference.
+\url{https://www.stephenwolfram.com/publications/history-future-special-functions/}.
+
 \end{thebibliography}
-
-
-
 \end{document}
 
-\subjclass[2020]{Primary 11A55; Secondary 11B39, 41A21}
+Keywords:
+Fibonacci numbers, linear recurrences, continued fractions, Padé approximation
