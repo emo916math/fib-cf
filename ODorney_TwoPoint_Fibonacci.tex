@@ -58,7 +58,7 @@ and patterns in continued fractions for $(F_{n+1}/F_n)^k$}
 \begin{abstract}
 We explore the simple continued fraction expansion for the $k$th power $(u_{n+1}/u_n)^k$ of the ratio of consecutive terms of a second-order recurrence $u_{n+2} = a u_{n+1} + b u_n$, where $a$ and $b$ are fixed integers such that the terms grow at a real irrational rate and $a^2 \mid b$. We prove that this continued fraction typically consists of $k$ linearly growing \emph{patches} of infinite periodic continued fractions separated by \emph{junctions} that vary periodically in $n$. But in the special case $(F_{n+1}/F_n)^5$, an exponentially growing \emph{monster term} replaces two patches and the junction between them.
 
-We trace these structures to properties of the Pad\'e approximants that approximate $x^k$ near both real roots $\alpha, \bar\alpha$ of the recurrence simultaneously. We find three more recurrences yielding a monster term, a list which we conjecture is complete. More subtly, the continued fraction for $(F_{n+1}/F_n)^4$ has an \emph{invisible junction} between two patches of the repeating term $11$, and this phenomenon is conjecturally unique to the Fibonaccis, up to scaling.
+We trace these structures to properties of the Pad\'e approximants that approximate $x^k$ near both real roots $\alpha, \bar\alpha$ of the recurrence simultaneously. We find three more recurrences yielding a monster term, a list which we conjecture is complete. More subtly, the continued fraction for $(F_{n+1}/F_n)^4$ has an \emph{invisible junction} between two patches of the repeating term $11$, which we conjecture occurs for only one other recurrence, up to scaling.
 \end{abstract}
 \begin{keywords}
 Fibonacci numbers; linear recurrences; continued fractions; Pad\'e approximation
@@ -961,10 +961,23 @@ This leads to the following analogue of Lemma \ref{lem:Pade_Toeplitz}.
   If $\Upsilon_{k,i}(\alpha) = 0$, then upon renormalizing the patch-junction decomposition, $\mathbf{J}_{i,n} = \emptyset$ is the empty word and $\mathbf{P}_{i-1,n} = \mathbf{P}_{i,n}$ for all $n$. Conversely, if $\mathbf{J}_{i,n} = \emptyset$ and $\mathbf{P}_{i-1,n} = \mathbf{P}_{i,n}$ for some $n$, then $\Upsilon_{k,i}(\alpha) = 0$.
 \end{exer}
 
-Checking $\Upsilon_{k,i}$ for $k \leq 20$, we found no additional invisible junctions, prompting the conjecture:
+Checking $\Upsilon_{k,i}$ for $k \leq 20$, we found only one other invisible junction, prompting the conjecture:
 \begin{conj}
-  The only solution to $\Upsilon_{k,i}(\alpha) = 0$ with $a$, $b$ nonzero integers and $D = a^2 + 4 b > 0$ occurs at $k = 4$, $i = 3$, $a^2 = b$, corresponding to the unique invisible junction in $(aF_{n+1}/F_n)^4$.
+  The only solutions to $\Upsilon_{k,i}(\alpha) = 0$ with $a$, $b$ nonzero integers and $D = a^2 + 4 b > 0$ occur in the two cases shown in Table \ref{tab:invisible}. In particular, only the penultimate junction $i = k-1$ is ever invisible.
 \end{conj}
+\begin{table}[ht]
+  \caption{The two known cases in which $(u_{n+1}/u_n)^k$ displays an invisible junction}
+  \label{tab:invisible}
+  \begin{equation*}
+    \begin{array}{c|c|c|c}
+      k&i&\Upsilon_{k,i}(\alpha)&t=a^2/b\\
+      \hline
+      4&3&-4(a^2-b)\alpha&1 \\
+      5&4&5a(a^2-3b)\alpha&3
+    \end{array}
+  \end{equation*}
+\end{table}
+In the case $a = b = 3$, $k = 5$, the invisible junction separates two patches whose (common) period has $34$, $86$, or $264$ terms according to the value of $n$ modulo $6$.
 
 We end with a deliberately vague question.
 
@@ -973,7 +986,7 @@ We end with a deliberately vague question.
 \end{qn}
 
 \section*{Acknowledgments}
-I thank Steven J.\ Miller and my colleagues at the Center for Communications Research for helpful advice.
+I thank Steven J.\ Miller and my colleagues at the Center for Communications Research for helpful advice. I thank Wenlin Zhang for pointing out an omission in the list of invisible junctions.
 
 \section*{Funding}
 No funding was obtained for the present work. The author has no conflict of interest.
